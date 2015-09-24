@@ -1,5 +1,3 @@
-# OHDSI WebAPI Roadmap
-
 ## SHIRO 
 
 Security layer for WebAPI.  
