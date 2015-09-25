@@ -18,7 +18,7 @@ Monitoring usage of a WebAPI installation
 
 ## Sharing
 
-Ability to import and export assets across WebAPI installations
+Ability to import and export assets across WebAPI installations.  Assets include cohort definitions, concept set expressions and aggregate analysis results.
 
 ## R Service Bus
 
