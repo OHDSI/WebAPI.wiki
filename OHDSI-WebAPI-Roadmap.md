@@ -28,5 +28,9 @@ There are several R packages being developed within the OHDSI community.   ([Pat
 
 The integration of the Open Analytics R Service Bus will provide an asychronous way to launch long running R analyses.  Calls to the WebAPI will kick off these analyses using the existing Job Manager features of the WebAPI.  This will allow interfaces such as [ATLAS] (https://github.com/OHDSI/ATLAS) to develop user experiences that take advantage of the ongoing R method development.
 
+## Person Services
+
+Provide a set of services that expose person level details for use in person profile visualization and reporting.  Prerequisite: SHIRO
+
 ## Completed
 9/20/2015 - Concept Set Persistence - [Merged] (https://github.com/OHDSI/WebAPI/pull/57) 
