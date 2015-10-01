@@ -20,8 +20,8 @@ Monitoring usage of a WebAPI installation
 
 Ability to import and export assets across WebAPI installations.  Assets include cohort definitions, concept set expressions and aggregate analysis results.
 
-## CHARON Branch
-Connecting Health Analytics in R for OHDSI Network
+## CHARON Branch 
+Connecting Health Analytics in R for OHDSI Network ([greek reference](https://en.wikipedia.org/wiki/Charon_(mythology)))
 
 R Service Bus
 Integration of Open Analytics' [R Service Bus](http://www.openanalytics.eu/r-service-bus)
