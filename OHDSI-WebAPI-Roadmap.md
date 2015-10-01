@@ -20,8 +20,10 @@ Monitoring usage of a WebAPI installation
 
 Ability to import and export assets across WebAPI installations.  Assets include cohort definitions, concept set expressions and aggregate analysis results.
 
-## R Service Bus
+## CHARON Branch
+Connecting Health Analytics in R for OHDSI Network
 
+R Service Bus
 Integration of Open Analytics' [R Service Bus](http://www.openanalytics.eu/r-service-bus)
 
 There are several R packages being developed within the OHDSI community.   ([Patient Level Prediction](https://github.com/OHDSI/PatientLevelPrediction) and [Cohort Method] (https://github.com/OHDSI/CohortMethod) are two good examples)  While these packages can be run independent of any other software requirements the intent of the OHDSI community is to make these sophisticated algorithms accessible to a broader audience.  To accomplish this we intend to establish a framework of tools that allow users to leverage a web based interface to perform analyses supported by the R packages contributed to the efforts of the OHDSI community.
