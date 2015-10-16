@@ -21,3 +21,14 @@ Test RSB deployment status:
 This package required for RPooli
 
 `install.packages(c("rj", "rj.gd"), repos="http://download.walware.de/rj-2.0")`
+
+To enable CORS on Tomcat add the following section to the RPooli web.xml
+
+`<filter>
+  <filter-name>CorsFilter</filter-name>
+  <filter-class>org.apache.catalina.filters.CorsFilter</filter-class>
+</filter>
+<filter-mapping>
+  <filter-name>CorsFilter</filter-name>
+  <url-pattern>/*</url-pattern>
+</filter-mapping>`
