@@ -70,4 +70,4 @@ The Job message format is as follows:
 }
 ```
 
-wherein the RFunction attribute contains the function that will be the target of an R call do do.call and the remaining named attributes will be passed as a named list of parameters to the RFunction.
+wherein the RFunction attribute contains the function that will be the target of an R call to do.call and the remaining named attributes will be passed as a named list of parameters to the RFunction.
