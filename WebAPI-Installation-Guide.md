@@ -19,11 +19,11 @@ You can install the Oracle 11g XE core distribution from the following URL:
 http://www.oracle.com/technetwork/database/database-technologies/express-edition/downloads/index.html
 Follow your platform specific installation to install the binary and start the service.  Remember the db admin user and password that is set during the installation process since this will be needed later to administer the server (creating new databases and adding new schema).
 
-###Oracle database administration
+### Oracle database administration
 For the database administration, we will be using the Oracle SQL Developer tool available from the Oracle Downloads URL above (found under the 'other downloads' links at the bottom of the page).  After launching and connecting to the Oracle DB (in this example called ‘local’), you are presented with the following UI:
 [oracle_sqldeveloper_welcome.png]
 
-###Creating the database Users and Roles
+### Creating the database Users and Roles
 If your environment already has application level administration and non-administrative access groups created, you can skip this section on creating the roles.
 
 The oracle installation will contain a database instance, and roles and users should be created for administering the OHDSI database and for non-administrative access (ie: application access) to the database.  In this example, however, we’ll be creating one user: ohdsi that will provide the schema that will host the WebAPI generated tables.  In more advanced cases, you may have a special administrator account for applications that has certain rights on the databases to create tables, but for simplicity, we’ll be using the schema user to administer the tables and also serve as the application user context for the normal WebAPI operations.
@@ -42,8 +42,11 @@ Tab: Granted Roles
 Role Name: CONNECT, RESOURCE
 
 Tab: System Privileges
+
 Privilege: UNLIMITED TABLESPACE
+
 After these values are set, the generated SQL to create this role is produced:
+```sql
 -- USER SQL
 CREATE USER ohdsi IDENTIFIED BY {password}
 DEFAULT TABLESPACE "SYSTEM"
@@ -58,11 +61,12 @@ ALTER USER ohdsi DEFAULT ROLE "CONNECT","RESOURCE";
 
 -- SYSTEM PRIVILEGES
 GRANT UNLIMITED TABLESPACE TO ohdsi ;
+```
 
 ### Prepare Schema for WebAPI
 In this simple example, no special additional steps are required to prepare the schema.  The user is granted all rights to create the tables under their own schema.  However, permissions will be required to be granted to query the CDM tables (in this simple case, the CDM tables will be located under another user on the same Oracle instance).  It is very important that the OHDSI tables are co-located with the CDM tables.  In more advanced scenarios, this is not a hard restriction, but will require additional steps to configure the environment this way.  The benefit of this complexity is the ability to execute OHSI analysis across multiple CDMs.
 
-# Installing WebApi 
+# Installing WebAPI
 
 ## Installing Maven
 Download Maven binary zip from https://maven.apache.org/download.cgi
@@ -79,7 +83,7 @@ git clone https://github.com/OHDSI/WebAPI.git
 ## WebAPI Configuration
 Each database platform will have their own JDBC driver class name and connection string URL.  The following sections describes how PostgreSQL, MSSql and Oracle could be configured to connect to the DB server.
 
-### MSSQL
+### Microsoft SQL Server
 Coming Soon.
 
 ### PostgreSQL
@@ -127,9 +131,10 @@ set JAVA_HOME=C:/Program Files/Java/jdk1.7.0_67
 ```
 _Make sure you point to a JDK, not a JRE. It is probably a good idea to stick to the same Java version that is running Tomcat_
 ```
-mvn clean package -s /WebAPIConfig/settings.xml -P webapi-oracle
+mvn clean package -s /WebAPIConfig/settings.xml -P {profile id}
 ```
 This will create the file WebAPI.war in the target subfolder.
+_Note: {profile id} is set to the value of the profile ID from the example configuration.  The valid values for this are 'webapi-postgresql', 'webapi-mssql' or 'webapi-oracle'.  Use the proper profile id for your database environment._
 
 ## Deploy the war file
 In Tomcat (e.g. using the manager app), deploy the war file. 
@@ -172,7 +177,7 @@ Other platforms should see similar output, except for the JDBC url in the connec
 The webapi.source and webapi.source_daimon tables were created when you started the tomcat service with the WebAPI war deployed.  However, these tables must be populated with a source and daimons for CDM, Vocabulary and Results must be added to the source in order to use the OHDSI tools.
 For this example it is assumed that the CDM and Vocabulary exist as a separate schema in the same database instance.  The CDM/Vocabulary tables are in the schema ‘cdm’ and the ohdsi tables are installed in the 'ohdsi' schema.  
 
-###ohdsi.source Inserts
+### WebAPI SOURCE and SOURE_DAIMON Inserts
 ```sql
 INSERT INTO ohdsi.source (source_id, source_name, source_key, source_connection, source_dialect) VALUES (1, 'My Cdm', 'MY_CDM', ' jdbc:oracle:thin:ohdsi/{password}@127.0.0.1:1521/xe', 'oracle');
 INSERT INTO ohdsi.source (source_id, source_name, source_key, source_connection, source_dialect) VALUES (2, 'Default vocabulary', 'vocab', 'jdbc:oracle:thin:ohdsi/{password}@127.0.0.1:1521/xe', 'oracle');
@@ -193,14 +198,27 @@ http://localhost:8080/WebAPI/source/sources
 ```
 This should result in the following output:
 ```json
-[{"sourceId":1,"sourceName":"My Cdm","sourceDialect":"postgresql","sourceKey":"MY_CDM","daimons":[{"sourceDaimonId":1,"daimonType":"CDM","tableQualifier":"public","priority":"0"},{"sourceDaimonId":2,"daimonType":"Vocabulary","tableQualifier":"public","priority":"0"},{"sourceDaimonId":3,"daimonType":"Results","tableQualifier":"OHDSI.webapi","priority":"0"}]},{"sourceId":2,"sourceName":"Default vocabulary","sourceDialect":"postgresql","sourceKey":"vocab","daimons":[{"sourceDaimonId":4,"daimonType":"Vocabulary","tableQualifier":"public","priority":"1"}]}]
+[
+  {"sourceId":1,"sourceName":"My Cdm","sourceDialect":"postgresql","sourceKey":"MY_CDM", "daimons":
+    [ 
+      {"sourceDaimonId":1,"daimonType":"CDM","tableQualifier":"public","priority":"0"},
+      {"sourceDaimonId":2,"daimonType":"Vocabulary","tableQualifier":"public","priority":"0"},
+      {"sourceDaimonId":3,"daimonType":"Results","tableQualifier":"OHDSI.webapi","priority":"0"}
+    ]
+  },
+  {"sourceId":2,"sourceName":"Default vocabulary","sourceDialect":"postgresql","sourceKey":"vocab","daimons":
+    [
+      {"sourceDaimonId":4,"daimonType":"Vocabulary","tableQualifier":"public","priority":"1"}
+    ]
+  }]
 ```
 
 WebAPI is now configured and ready to serve OHDSI tools!
-Troubleshooting
-Errors during WebAPI startup
+
+#Troubleshooting
+##Errors during WebAPI startup
 If errors are encountered in the logs of WebAPI, the most likely reason is JDBC url was not set properly (note: database names are case sensitive!), or the admin user was not granted privileges to create the necessary tables in the webapi schema.
-Errors when calling sources URL
+##Errors when calling sources URL
 The most likely error you will receive when accessing http://localhost:8080/WebAPI/source/sources
 is the ohdsi_app_user does not have permission on relation ‘source’.  This means the default privileges were not assigned when logged into the database as ohdsi_admin_user.  These table permissions will have to be granted manually.
 If no error is appearing in the logs at all, please confirm the Tomcat servlet engine is listening on port 8080. If it is on a different port, you will need to adjust the URLs above to the correct port.
