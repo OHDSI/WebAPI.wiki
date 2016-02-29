@@ -9,12 +9,13 @@ This page describes the database setup, maven build configuration and deployment
 Coming Soon.
 
 ## PostgreSQL 9.3
-Coming Soon.
+
+Please refer to the [PostgreSQL 9.2](https://github.com/OHDSI/WebAPI/wiki/PostgreSQL-Installation-Guide) article for installation and setup details. 
 
 
 ## Oracle 11g XE
 
-Please refer to [Oracle 11g XE](https://github.com/OHDSI/WebAPI/wiki/Oracle-DB-Setup-Guide) article for installation and setup details. 
+Please refer to the [Oracle 11g XE](https://github.com/OHDSI/WebAPI/wiki/Oracle-DB-Setup-Guide) article for installation and setup details. 
 
 
 # Installing WebAPI
