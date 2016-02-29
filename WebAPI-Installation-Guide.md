@@ -41,7 +41,7 @@ Coming Soon.
 ### PostgreSQL
 **Modify the settings_postgresql.xml file**
 
-Specify user name, password, and location of the OHDSI schema (this was created as ‘webapi’ above). Note that the user should have read, write, and create privileges on the OHDSI schema. 
+Specify user name, password, and location of the OHDSI schema (this was created as ‘webapi’ from the [PostgreSQL Setup Guide](https://github.com/OHDSI/WebAPI/wiki/PostgreSQL-Installation-Guide)). Note that the user should have read, write, and create privileges on the OHDSI schema. 
 Here is an example XML that is based on the above configuration:
 ```xml
 <settings>
