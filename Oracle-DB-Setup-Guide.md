@@ -1,4 +1,4 @@
-# Oracle Stup Guide
+# Oracle Setup Guide
 
 ### Database Engine Installation
 You can install the Oracle 11g XE core distribution from the following URL: 
