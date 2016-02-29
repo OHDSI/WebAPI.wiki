@@ -40,6 +40,7 @@ Coming Soon.
 
 ### PostgreSQL
 **Modify the settings_postgresql.xml file**
+
 Specify user name, password, and location of the OHDSI schema (this was created as ‘webapi’ above). Note that the user should have read, write, and create privileges on the OHDSI schema. 
 Here is an example XML that is based on the above configuration:
 ```xml
@@ -67,6 +68,7 @@ Here is an example XML that is based on the above configuration:
 Note: this file above is saved as /WebAPIConfig/settings.xml and will be referred to in the “Building the .war file section”.
 
 **Download the appropriate JDBC driver**
+
 For PostgreSQL, the driver is available from the Maven repository, so no additional steps are required.
 
 ### Oracle
