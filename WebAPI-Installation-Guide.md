@@ -39,7 +39,35 @@ Each database platform will have their own JDBC driver class name and connection
 Coming Soon.
 
 ### PostgreSQL
-Coming Soon.
+**Modify the settings_postgresql.xml file**
+Specify user name, password, and location of the OHDSI schema (this was created as ‘webapi’ above). Note that the user should have read, write, and create privileges on the OHDSI schema. 
+Here is an example XML that is based on the above configuration:
+```xml
+<settings>
+  <profiles>
+    <profile>
+      <id>webapi-postgresql</id>
+      <properties>
+        <datasource.driverClassName>org.postgresql.Driver</datasource.driverClassName>
+        <datasource.url>jdbc:postgresql://localhost:5432/OHDSI</datasource.url>
+        <datasource.username>ohdsi_app_user</datasource.username>
+        <datasource.password>app1</datasource.password>
+        <datasource.dialect>postgresql</datasource.dialect>
+        <datasource.ohdsi.schema>webapi</datasource.ohdsi.schema>
+        <flyway.datasource.driverClassName>${datasource.driverClassName}</flyway.datasource.driverClassName>
+        <flyway.datasource.url>${datasource.url}</flyway.datasource.url>
+        <flyway.datasource.username>ohdsi_admin_user</flyway.datasource.username>
+        <flyway.datasource.password>!PASSWORD!</flyway.datasource.password>
+        <flyway.locations>classpath:db/migration/postgresql</flyway.locations>
+      </properties> 
+    </profile>  
+  </profiles>
+</settings>
+```
+Note: this file above is saved as /WebAPIConfig/settings.xml and will be referred to in the “Building the .war file section”.
+
+**Download the appropriate JDBC driver**
+For PostgreSQL, the driver is available from the Maven repository, so no additional steps are required.
 
 ### Oracle
 Modify the settings.xml file
