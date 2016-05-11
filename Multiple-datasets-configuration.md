@@ -6,7 +6,7 @@ This wiki page documents a configuration that is most common at many implementin
 For example, a read-only schema with CDM data (e.g., person table, measurement table) may be in schema `dataA`.
 To allow (for example for Achilles) to write to result tables (e.g., achilles_results table), a corresponding schema (with write privileges) would be `data_A_results`.
 
-The convention is that OHDSI software tools or studies do not try to manage various datasets (e.g., by columns in result tables). Instead, they rely on separation of results by simply separate database schemas for those.
+The convention is that OHDSI software tools or studies do not try to manage various datasets (e.g., by columns in result tables (column for dataset in achilles_results table (for exmaple)). Instead, they rely on separation of results by simply separate database result schemas for each dataset.
 
 ***
 
