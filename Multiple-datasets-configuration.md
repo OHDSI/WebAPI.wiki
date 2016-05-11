@@ -6,7 +6,8 @@ This wiki page documents a configuration that is most common at many implementin
 For example, a read-only schema with CDM data (e.g., person table, measurement table) may be in schema `dataA`.
 To allow (for example for Achilles) to write to result tables (e.g., achilles_results table), a corresponding schema (with write privileges) would be `data_A_results`.
 
-data schema,results schema
-dataA,dataA_results
-dataB,dataB_results
+Example setup for multiple datasets:
+`data schema,results schema`
+`dataA,dataA_results`
+`dataB,dataB_results`
 
