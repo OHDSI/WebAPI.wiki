@@ -11,6 +11,7 @@ To allow (for example for Achilles) to write to result tables (e.g., achilles_re
 Example setup for multiple datasets:
 
     data schema,results schema
+    ---------------------------
     dataA,dataA_results
     dataB,dataB_results
 
