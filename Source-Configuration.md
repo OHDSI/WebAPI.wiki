@@ -4,7 +4,7 @@ As we work to improve the deployment strategy for the OHDSI stack we will mainta
 
 A. These tables allow a single WebAPI to access multiple databases within a given network environment.  Each SOURCE roughly translates to a unique server.  Each SOURCE_DAIMON roughly translates to a set of tables, typically located within a schema or table qualification that are all used for a simliar purpose.  This layer of abstraction also allows for a CDM database to be read only while still identifying the proper location to write result information from various analyses.
 
-**Q. How do you configure the SOURCE table in the OHDSI application schema?**
+### Q. How do you configure the SOURCE table in the OHDSI application schema?
 
 A. Currently no tool manages the configuration of the SOURCE table and so it must be manually configured.  Here is an example of valid settings:
 
@@ -23,7 +23,7 @@ pdw : Microsoft Parallel Data Warehouse
 
 postgresql : Amazon Redshift or PostgreSQL
 
-Q. How do you configure the SOURCE_DAIMON table in the OHDSI application schema?
+### Q. How do you configure the SOURCE_DAIMON table in the OHDSI application schema?
 
 A. Currently no tool manages the configuration of the SOURCE_DAIMON table and so it must be manually configured.  Here is an example of valid settings:
 
@@ -44,6 +44,6 @@ At the time of writing the values are as follows:
 - 2 : RESULTS : a database / table qualifier combination that contains result table schemas
 - 3 : EVIDENCE : a database / table qualifier combination that contains the LAERTES evidence table schema
 
-Q. Why use the word DAIMON in SOURCE_DAIMON to represent services, aren't those traditionally DAEMONS?
+### Q. Why use the word DAIMON in SOURCE_DAIMON to represent services, aren't those traditionally DAEMONS?
 
 A. DAIMON is actually the Greek version of DAEMON.  From wikipedia: For the Minoan (3000-1100 BC) and Mycenaean (1500-1100 BC), "daimons" were seen as attendants or servants to the deities, possessing spiritual power. As our projects all take on the names of Greek dieties, DAIMON seemed more appropriate.
