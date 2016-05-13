@@ -1,10 +1,10 @@
 As we work to improve the deployment strategy for the OHDSI stack we will maintain this FAQ to assist with source configuration information.
 
-Q. Can you explain the reason for the SOURCE and SOURCE_DAIMON tables?
+**Q. Can you explain the reason for the SOURCE and SOURCE_DAIMON tables?**
 
 A. These tables allow a single WebAPI to access multiple databases within a given network environment.  Each SOURCE roughly translates to a unique server.  Each SOURCE_DAIMON roughly translates to a set of tables, typically located within a schema or table qualification that are all used for a simliar purpose.  This layer of abstraction also allows for a CDM database to be read only while still identifying the proper location to write result information from various analyses.
 
-Q. How do you configure the SOURCE table in the OHDSI application schema?
+**Q. How do you configure the SOURCE table in the OHDSI application schema?**
 
 A. Currently no tool manages the configuration of the SOURCE table and so it must be manually configured.  Here is an example of valid settings:
 
