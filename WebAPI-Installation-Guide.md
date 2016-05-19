@@ -39,7 +39,7 @@ Each database platform will have their own JDBC driver class name and connection
 Coming Soon.
 
 ### PostgreSQL
-**Modify the settings_postgresql.xml file**
+**Create settings.xml File**
 
 Specify user name, password, and location of the OHDSI schema (this was created as ‘webapi’ from the [PostgreSQL Setup Guide](https://github.com/OHDSI/WebAPI/wiki/PostgreSQL-Installation-Guide)). Note that the user should have read, write, and create privileges on the OHDSI schema. 
 Here is an example XML that is based on the above configuration:
@@ -72,7 +72,7 @@ Note: this file above is saved as /WebAPIConfig/settings.xml and will be referre
 For PostgreSQL, the driver is available from the Maven repository, so no additional steps are required.
 
 ### Oracle
-Modify the settings.xml file
+**Create settings.xml File**
 Specify user name, password, and location of the OHDSI schema (this was created as ‘ohdsi’ above). Note that the user should have read, write, and create privileges on the OHDSI schema because this user is the owner of the 'ohdsi' schema. 
 Here is an example XML that is based on the above configuration:
 ```xml
