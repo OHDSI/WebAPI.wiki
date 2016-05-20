@@ -172,7 +172,9 @@ INSERT INTO webapi.source_daimon (source_daimon_id, source_id, daimon_type, tabl
 
 The above inserts create 2 Sources: One used to point to the instance containing the CDM tables, the second pointing to the server containing a Vocabulary.  The vocabulary source is going to use the same source that holds the CDM tables, but you could configure the vocabulary source to point to another custom vocabulary if required..  Then, daimon’s are configured: a CDM, Vocabulary and Results are configured for the ‘My CDM’ source, and a vocabulary daimon is configured for the ‘Default Vocabulary’ datasource.  
 _Note: WebAPI will need to be restarted in order to see the the new sources (Issue# TBD)._
+
 _Note: IF using postgresql, the jdbc connection string is of the form
+
 `jdbc:postgresql://<SERVER>:5432/<DATABASE_NAME>?user=<USER_NAME>&password=<USER_PASSWORD>`
 
 ## Verify Configuration
