@@ -71,3 +71,9 @@ The Job message format is as follows:
 ```
 
 wherein the RFunction attribute contains the function that will be the target of an R call to do.call and the remaining named attributes will be passed as a named list of parameters to the RFunction.
+
+
+### Debugging an Installation
+
+Make sure R is up to date and all the necessary R packages have been installed.
+Start by checking your container log file, for example if you are running in Tomcat, check the Tomcat log for errors.  
