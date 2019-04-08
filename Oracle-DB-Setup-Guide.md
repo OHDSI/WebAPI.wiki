@@ -6,8 +6,7 @@ http://www.oracle.com/technetwork/database/database-technologies/express-edition
 Follow your platform specific installation to install the binary and start the service.  Remember the db admin user and password that is set during the installation process since this will be needed later to administer the server (creating new databases and adding new schema).
 
 ### Oracle database administration
-For the database administration, we will be using the Oracle SQL Developer tool available from the Oracle Downloads URL above (found under the 'other downloads' links at the bottom of the page).  After launching and connecting to the Oracle DB (in this example called ‘local’), you are presented with the following UI:
-[oracle_sqldeveloper_welcome.png]
+For the database administration, we will be using the Oracle SQL Developer tool available from the Oracle Downloads URL above (found under the 'other downloads' links at the bottom of the page).
 
 ### Creating the database Users and Roles
 If your environment already has application level administration and non-administrative access groups created, you can skip this section on creating the roles.
@@ -20,18 +19,19 @@ For this example, we will not be creating any special database groups.  We will 
 ### Creating the OHDSI schema
 In Oracle, schemas operate in a slightly different way than other database platforms.  For purpose of this guide, we’ll be implementing a new schema as a user, but there are other tools (such as RCU) which can be used to create new schemas owned by existing users, but those tools are beyond the scope of this guide.  In this simple setup, we will create a user 'ohdsi' which will be used as the administrative account for WebAPI and all tables will be created under this user's schema.
 
-To create a user, expand the SYSTEM connection in oracle SQL developer, and navigate to Other Users.  Right-click Other Users, and click ‘Create User’.  The below screen will be displayed:
-[oracle_createuser.png]
+To create a user, expand the SYSTEM connection in oracle SQL developer, and navigate to Other Users.  Right-click Other Users, and click ‘Create User’.  
+
+#### Tab: Granted Roles ####
 
 Login: ohdsi
-Tab: Granted Roles
 Role Name: CONNECT, RESOURCE
 
-Tab: System Privileges
+#### Tab: System Privileges ####
 
 Privilege: UNLIMITED TABLESPACE
 
 After these values are set, the generated SQL to create this role is produced:
+
 ```sql
 -- USER SQL
 CREATE USER ohdsi IDENTIFIED BY {password}
