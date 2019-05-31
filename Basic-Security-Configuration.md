@@ -15,7 +15,7 @@ The settings.xml file is used to configure your build of the OHDSI WebAPI in you
 <security.maxLoginAttempts>3</security.maxLoginAttempts>
 <security.duration.initial>10</security.duration.initial>
 <security.duration.increment>10</security.duration.increment>
-<security.db.datasource.url>jdbc:postgresql://localhost:5432/ohdsi</security.db.datasource.url>
+<security.db.datasource.url>jdbc:postgresql://localhost:5432/security</security.db.datasource.url>
 <security.db.datasource.driverClassName>org.postgresql.Driver</security.db.datasource.driverClassName>
 <security.db.datasource.schema>ohdsi</security.db.datasource.schema>
 <security.db.datasource.username>ohdsi</security.db.datasource.username>
