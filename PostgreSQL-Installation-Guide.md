@@ -143,7 +143,7 @@ Then follow these steps for each tabbed option:
 
 #### Tab: Properties ####
 
-- **Name**: ohdsi
+- **Name**: OHDSI
 - **Owner**: ohdsi_admin
 - **Comment**: OHDSI WebAPI database
 
@@ -163,14 +163,14 @@ Nothing to enter here
 The following SQL is generated:
 
 ```sql
-CREATE DATABASE "ohdsi"
+CREATE DATABASE "OHDSI"
   WITH ENCODING='UTF8'
        OWNER=ohdsi_admin
        CONNECTION LIMIT=-1;
-COMMENT ON DATABASE "ohdsi"
+COMMENT ON DATABASE "OHDSI"
   IS 'OHDSI database';
-GRANT ALL ON DATABASE "ohdsi" TO GROUP ohdsi_admin;
-GRANT CONNECT, TEMPORARY ON DATABASE "ohdsi" TO GROUP ohdsi_app;
+GRANT ALL ON DATABASE "OHDSI" TO GROUP ohdsi_admin;
+GRANT CONNECT, TEMPORARY ON DATABASE "OHDSI" TO GROUP ohdsi_app;
 ```
 ---
 ### Prepare Database Schema for WebAPI ###
