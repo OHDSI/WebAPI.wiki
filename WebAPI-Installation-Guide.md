@@ -139,9 +139,9 @@ Update this to read:
 
 ```
     <multipart-config>
-      <!-- 100MB max -->
-      <max-file-size>104857600</max-file-size>
-      <max-request-size>104857600</max-request-size>
+      <!-- 150MB max -->
+      <max-file-size>154857600</max-file-size>
+      <max-request-size>154857600</max-request-size>
       <file-size-threshold>0</file-size-threshold>
     </multipart-config>
 ```
