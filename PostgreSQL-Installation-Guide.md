@@ -163,14 +163,14 @@ Nothing to enter here
 The following SQL is generated:
 
 ```sql
-CREATE DATABASE "OHDSI"
+CREATE DATABASE "ohdsi"
   WITH ENCODING='UTF8'
        OWNER=ohdsi_admin
        CONNECTION LIMIT=-1;
-COMMENT ON DATABASE "OHDSI"
+COMMENT ON DATABASE "ohdsi"
   IS 'OHDSI database';
-GRANT ALL ON DATABASE "OHDSI" TO GROUP ohdsi_admin;
-GRANT CONNECT, TEMPORARY ON DATABASE "OHDSI" TO GROUP ohdsi_app;
+GRANT ALL ON DATABASE "ohdsi" TO GROUP ohdsi_admin;
+GRANT CONNECT, TEMPORARY ON DATABASE "ohdsi" TO GROUP ohdsi_app;
 ```
 ---
 ### Prepare Database Schema for WebAPI ###
