@@ -6,7 +6,7 @@ The OHDSI WebAPI is a Java-based application that is designed to provide a set o
 
 The following diagram depicts the logical architecture for the role WebAPI plays in the OHDSI tools ecosystem:
 
-<img src="images/WebAPI-Configuration.png">
+<img src="https://raw.githubusercontent.com/wiki/OHDSI/WebAPI/images/WebAPI-Configuration.png">
 
 
 --------------
