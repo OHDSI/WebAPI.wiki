@@ -112,7 +112,7 @@ mvn install:install-file -Dfile=ojdbc.jar -DgroupId=ojdbc -DartifactId=ojdbc -Dv
 From the root of the WebAPI Project folder (`C:\Git\OHDSI\WebAPI`) run the following maven command to create the .war file which will be used to deploy and run WebAPI:
 
 ```
-C:\Git\OHDSI\WebAPI> mvn clean package -DskipTests -s WebAPIConfig/settings.xml -P {profile id}
+C:\Git\OHDSI\WebAPI> mvn clean package -DskipUnitTests -DskipITtests -s WebAPIConfig/settings.xml -P {profile id}
 ```
 👉 **Note: {profile id}** is set to the value of the profile ID from the example configuration as described in the *Clone the WebAPI project* section.  The valid values for this are `webapi-postgresql`, `webapi-mssql` or `webapi-oracle`.  
 
