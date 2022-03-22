@@ -31,7 +31,7 @@ set JAVA_HOME=C:/Program Files/Java/jdk1.8.0_201
 
 - **Database platform for WebAPI Database**: WebAPI requires a database on any one of these platforms:
     - MS SQL 2012
-    - PostrgeSQL 10
+    - PostgreSQL 10
     - Oracle 11gXE
 
 ⭐️ **Important:** This database platform is for hosting the **WebAPI Configuration Database** not your patient-level data converted to the Common Data Model.
