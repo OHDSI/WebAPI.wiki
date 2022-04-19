@@ -6,7 +6,7 @@ The OHDSI WebAPI is a Java-based application that is designed to provide a set o
 
 The following diagram depicts the logical architecture for the role WebAPI plays in the OHDSI tools ecosystem:
 
-![OHDSI WebAPI Logical Architecture Diagram](https://raw.githubusercontent.com/wiki/OHDSI/WebAPI/images/WebAPI-Configuration.png)
+[[/images/WebAPI-Configuration.png|OHDSI WebAPI Logical Architecture Diagram]]
 
 --------------
 
@@ -18,7 +18,7 @@ Starting from the top of the diagram:
 
 - The WebAPI database is established to hold JDBC connection information regarding for each CDM you would like to use via WebAPI. It also stores the design assets that are developed through [Atlas](https://github.com/OHDSI/Atlas).
 
-**Note:** WebAPI's database can only be installed using PostgreSQL, SQL Server or Oracle. The CDM database may exist on different database infrastructure (i.e. RedShift, SQL Server PDW, Google BigQuery, Impala, etc)
+**Note:** WebAPI's database can only be installed using PostgreSQL. WebAPI dropped support for SQL Server/Oracle with the 2.8 release ([2.8 release notes](https://github.com/OHDSI/WebAPI/releases/tag/v2.8.0)). The CDM database may exist on different database infrastructure (i.e. RedShift, SQL Server PDW, Google BigQuery, Impala, etc)
 
 #### WebAPI Java Setup
 
