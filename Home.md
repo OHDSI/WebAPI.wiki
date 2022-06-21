@@ -1,6 +1,6 @@
 # OHDSI WebAPI Documentation
 
-The OHDSI WebAPI is a Java-based application that is designed to provide a set of RESTful web services for interacting with one or more databases converted to the OHDSI Common Data Model (CDM) v5. WebAPI has its own dedicated database used to store the configuration that defines how to connect to the CDMs in the environment. The database is also used for the storage of assets (i.e. cohort definitions, concept sets, analysis specifications) used in the design and execution of observational studies. The principle web application that utilizes WebAPI is [Atlas](https://github.com/OHDSI/Atlas).
+The OHDSI WebAPI is a Java-based application that is designed to provide a set of RESTful web services for interacting with one or more databases converted to the OHDSI Common Data Model (CDM) v5. WebAPI has its own dedicated database used to store the configuration that defines how to connect to the CDMs in the environment. The database is also used for the storage of assets (i.e. cohort definitions, concept sets, analysis specifications) used in the design and execution of observational studies. The principal web application that utilizes WebAPI is [Atlas](https://github.com/OHDSI/Atlas).
 
 ## Overview
 
