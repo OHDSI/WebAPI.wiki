@@ -74,7 +74,7 @@ C:\Git\OHDSI\WebAPI> git checkout refs/tags/v2.10.1
 Where `v2.10.1` is the released version you would like to use.
 
 ### Create settings.xml file
-In the root of the WebAPI project folder, there is a file named `sample_settings.xml` which 3 `<profile>` blocks for the 3 WebAPI database platforms. Copy this file into a new folder `WebAPIConfig` and rename it to `settings.xml`. **Note**: `WebAPIConfig` will be subfolder off of the root `WebAPI` folder.
+In the root of the WebAPI project folder, there is a file named `sample_settings.xml`. Copy this file into a new folder `WebAPIConfig` and rename it to `settings.xml`. **Note**: `WebAPIConfig` will be subfolder off of the root `WebAPI` folder.
 
 ## Configure & Build WebAPI
 
