@@ -1,5 +1,3 @@
-# Localization Development
-
 # I18n Resources
 
 Localization files are stored in the resources directory: https://github.com/OHDSI/WebAPI/tree/master/src/main/resources/i18n. 
