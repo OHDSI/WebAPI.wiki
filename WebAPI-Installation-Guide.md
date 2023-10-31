@@ -65,13 +65,13 @@ C:\Git\OHDSI> git clone https://github.com/OHDSI/WebAPI.git
 
 ### Check out a released version of the software
 
-Once we've downloaded the code, we want to ensure that we are using a released version of WebAPI. This is done by performing a `git checkout` of the code at a specific tagged version. You can find the latest released version of WebAPI at https://github.com/OHDSI/WebAPI/releases and note the tag as shown in the left hand menu. For example, if I want to check out v2.10.1 I would change to the WebAPI directory and use the following command:
+Once we've downloaded the code, we want to ensure that we are using a released version of WebAPI. This is done by performing a `git checkout` of the code at a specific tagged version. You can find the latest released version of WebAPI at https://github.com/OHDSI/WebAPI/releases and note the tag as shown in the left hand menu. For example, if I want to check out v2.14.0 I would change to the WebAPI directory and use the following command:
 
 ```
-C:\Git\OHDSI\WebAPI> git checkout refs/tags/v2.10.1
+C:\Git\OHDSI\WebAPI> git checkout refs/tags/v2.14.0
 ```
 
-Where `v2.10.1` is the released version you would like to use.
+Where `v2.14.0` is the released version you would like to use.
 
 ### Create settings.xml file
 In the root of the WebAPI project folder, there is a file named `sample_settings.xml`. Copy this file into a new folder `WebAPIConfig` and rename it to `settings.xml`. **Note**: `WebAPIConfig` will be subfolder off of the root `WebAPI` folder.
@@ -205,10 +205,10 @@ Use your DB platform's query tool to verify tables now exist in the schema.
 If all worked, you can verify that WebAPI is working by navigating to http://localhost:8080/WebAPI/info and you should see the following output:
 
 ```
-{"version":"2.10.1"}
+{"version":"2.14.0"}
 ```
 
-This output indicates that WebAPI version 2.10.1 is now running. Next, you will need to establish a connection between WebAPI and your CDM v5 database(s) which is covered in the [CDM Configuration](CDM-Configuration) section.
+This output indicates that WebAPI version 2.14.0 is now running. Next, you will need to establish a connection between WebAPI and your CDM v5 database(s) which is covered in the [CDM Configuration](CDM-Configuration) section.
 
 
 # Troubleshooting
