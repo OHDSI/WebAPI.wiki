@@ -56,6 +56,10 @@ You will need to modify the URL above to point your instance of WebAPI running o
 
 Once you have created the URL for your environment, open a browser and navigate to that URL. The resulting SQL will be displayed in the browser and your database administrator can use this script to establish the results schema.
 
+#### Concept count tables
+
+The following script is required as of v2.13 of WebAPI to create the concept count tables in your CDM. This script assumes you have run Achilles and it will use those tables to create the concept count table that is used to power the vocabulary search:
+
 ```
 http://<server:port>/WebAPI/ddl/achilles?dialect=<your_cdm_database_dialect>&schema=<your_results_schema>&vocabSchema=<your_vocab_schema>
 ```
