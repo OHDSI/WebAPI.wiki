@@ -165,7 +165,7 @@ Next, start up the Solr service (`systemctl start solr`) and verify connect to h
 - From the SOLR Admin screen (http://localhost:8983/solr/#/), build the core by using the 'Core Selector' dropdown in the left-hand menu. Select the v5.0_12-FEB-21 core from the drop down, and then in the sub-menu that appears, I selected Dataimport and then used the 'Execute' button. The service will build the core from the concepts per the query in the data-config.xml
 - Once the execution of the core indexing is complete, you can use the Solr "Query" tool under the core sub-menu to make sure the core is working properly before moving to WebAPI. A sample query you can use is to enter this in the q field: query:metformin
 
-**Then, follow the rest of the WebAPI instructions in the [section above](#### WebAPI Configuration)**
+**Then, follow the rest of the WebAPI instructions in the [section above](#webapi-configuration)**
 
 ## Install SOLR using Docker
 
@@ -248,4 +248,4 @@ docker start solr
 - From the SOLR Admin screen (http://localhost:8983/solr/#/), build the core by using the 'Core Selector' dropdown in the left-hand menu. Select the vocabulary core from the drop down, and then in the sub-menu that appears, select Dataimport and then used the 'Execute' button. The service will build the core from the concepts per the query in the data-config.xml
 - Once the execution of the core indexing is complete, you can use the Solr "Query" tool under the core sub-menu to make sure the core is working properly before moving to WebAPI. A sample query you can use is to enter this in the q field: query:metformin
 
-**Then, follow the rest of the WebAPI configuration instructions in the [section above](#### WebAPI Configuration).**
+**Then, follow the rest of the WebAPI configuration instructions in the [section above](#webapi-configuration).**
