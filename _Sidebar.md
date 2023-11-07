@@ -2,6 +2,7 @@
 * [[WebAPI Installation Guide]]
   * [[Security Configuration]]
   * [[CDM Configuration]]
+  * [[Apache Solr Setup Guide]]
 * [[Release Process]]
 
 **Project Management**

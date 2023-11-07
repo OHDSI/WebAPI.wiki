@@ -78,6 +78,12 @@ In the root of the WebAPI project folder, there is a file named `sample_settings
 
 ## Configure & Build WebAPI
 
+### Install and configure Apache Solr (optional)
+
+WebAPI v2.8 and higher provides optional support for an Apache Solr installation which provides improvements in vocabulary search speed. The details for the setup are found in the [Apache Solr Setup Guide](Apache-Solr-Setup-Guide.md). 
+
+🙌 **NOTE**: Since the v2.14 release of WebAPI, if you plan to use Solr for search you must also include the `webapi-solr` profile when creating the WebAPI.war file.
+
 ### Configure the Maven profile
 
 Next we need to configure the maven profile in `WebAPIConfig\settings.xml` to match the your environment setup. Open the `settings.xml`, find the profile corresponding to your database setup and then make the adjustments for your environment.
@@ -94,7 +100,7 @@ Next we need to configure the maven profile in `WebAPIConfig\settings.xml` to ma
 
 By default, WebAPI does **not** require authentication and authorization. The [Basic Security Configuration Guide](Basic-Security-Configuration.md) covers this in more detail if you'd like to use security.
 
-### Building the WebAPI .war file using Maven
+### Building the WebAPI.war file using Maven
 
 From the root of the WebAPI Project folder (`C:\Git\OHDSI\WebAPI`) run the following maven command to create the .war file which will be used to deploy and run WebAPI:
 
@@ -103,6 +109,12 @@ C:\Git\OHDSI\WebAPI> mvn clean package -DskipUnitTests -DskipITtests -s WebAPICo
 ```
 👉 **Note: {profile id}** is set to the value of the profile ID from the example configuration as described in the *Clone the WebAPI project* section.  The valid values for this are `webapi-postgresql`, `webapi-mssql` or `webapi-oracle`.
  🙌 **NOTE**: WebAPI dropped support for SQL Server/Oracle with the 2.8.  So the only valid profile is `webapi-postgresql`.
+
+☀️ If you are using Apache Solr and are compiling v2.14 or higher of WebAPI, you must also include the `webapi-solr` profile when creating the WebAPI.war file. This is the same as the command above with the addition of the `-P {profile id},webapi-solr` to the list of profiles:
+
+```
+C:\Git\OHDSI\WebAPI> mvn clean package -DskipUnitTests -DskipITtests -s WebAPIConfig/settings.xml -P {profile id},webapi-solr
+```
 
 This will create the file `WebAPI.war` in the `target` WebAPI subfolder (`C:\Git\OHDSI\WebAPI\target\WebAPI.war`). Note this location in order to deploy this .war to the Tomcat container which will then provide you a container to run the Java application and provide you with the service to allow communications via HTTP.
 
