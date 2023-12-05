@@ -5,8 +5,8 @@ As of 2.14, there is an *optional* enhancement that allows read permission to be
 Here are instructions for organizations that would like to enable this enhancement: 
 
 ## Preparation:
-- For organizations with an existing Atlas/WebAPI installation, do not make this change without careful consideration. If your organization decides to proceed, you should inform users well in advance that you are planning to enable this change and that it will have the following effects on their workflow:
-   - An admin will have to remove all roles from a users except their user role, any roles that give them access to the CDM sources, and a role assigned called 'read restricted Atlas users' that removes global read access while still granting permission to view the listings returned by (see pull request [2316](https://github.com/OHDSI/WebAPI/pull/2316)).
+- It is recommended that organizations only use this feature for a completely fresh Atlas/WebAPI installation. For organizations with an existing Atlas/WebAPI installation, *do not make this change without careful consideration*. If your organization decides to proceed, you should inform users well in advance that you are planning to enable this change and that it will have the following effects on their workflow:
+   - An admin will have to remove all roles from each non-admin  except their user role, any roles that give them access to the CDM sources, and a role assigned called 'read restricted Atlas users' that removes global read access while still granting permission to view the listings returned by the concept sets, cohort definitions, characterizations, cohort pathways, incidence rates, and prediction tabs (see pull request [2316](https://github.com/OHDSI/WebAPI/pull/2316)).
       - Users with the role will only see artifacts they have explicit READ access to in the listings returned by the concept sets, cohort definitions, characterizations, cohort pathways, incidence rates, and prediction tabs.
       - If user 1 shares a link to artifacts that the user created with user 2 who has the role, user 2 will not be able to see that artifact unless user 1 or an admin has granted them READ access to it
       - If user 1 with the role had created an artifact with id 'x' prior to the configuration change that enabled read restriction, user 1 might not be able to access the artifact until an admin grants them access specifically the artifact.       
@@ -20,3 +20,29 @@ Here are instructions for organizations that would like to enable this enhanceme
 ## Atlas configuration (optional): 
   - If you want Atlas to hide the 'lock' icon so that the user cannot edit READ and WRITE permissions when viewing concept sets, cohort definitions, and other artifacts: 
      - in js/config-local.js add ```configLocal.enablePermissionManagement``` and set this equal to false 
+
+## Known issues: 
+  - If read permissions are filtered, users will want to make some artifacts public. This is not possible in Atlas 2.14. See the discussion about this topic in issue [2236](https://github.com/OHDSI/WebAPI/issues/2236).
+  - If an organization has enabled read access restrictions but still has users with had the Atlas Users role, it is possible that a user with the Atlas Users role will can see any artifact via direct link (see issue [2321](https://github.com/OHDSI/WebAPI/issues/2321)). This is expected behavior when the organization has not followed the recommendation above of removing all roles from each non-admin user except their user role, any roles that give them access to the CDM sources, and a role assigned called 'read restricted Atlas users'.
+  - Very similar to the prior listed issue, If an organization has enabled read access restrictions in an existing Atlas/WebAPI installation, but *not* followed the recommendation above of removing all roles from each non-admin user except their user role, any roles that give them access to the CDM sources, and a role assigned called 'read restricted Atlas users', then a aser with 'read restricted Atlas Users' role will not be able open their own objects created prior to the configuration change (see issue [2323](https://github.com/OHDSI/WebAPI/issues/2323)).    
+      - To explain more clearly, in a fresh installation, this behavior does not happen because the WebAPI ensures that READ permission for each artifact created by the user is added to their user role in the security database. In an installation where the new enhancement is retrofitted, the WebAPI might not have granted the user role READ permission to each of the artifacts they created (because it was just assumed to be present in older version of WebAPI). So, the admin needs to do this explicitly. 
+          - Example: A user with user_id 1111 in the `sec_user` table of the WebAPI security database who created cohort definition ID #18 prior to the change to restrict read access. The admin needs to:
+              1. find the users role ID in the `sec_user_role` table, let's say it is 2222
+              2. find the `get`, `info:get`, and `version:get` permission records to cohort #18 in the `sec_permission` table
+              3. execute, within a transaction, an insert into the `sec_role_permission` table to add the three permissions above to the user's role
+
+```
+                -- SQL Code example:
+                start transaction;
+                insert into ohdsi.sec_role_permission (role_id, permission_id)
+                with perm_ids as (
+                  select id as permission_id
+                  from ohdsi.sec_permission sp 
+                  where sp.value in ('cohortdefinition:18:get','cohortdefinition:18:info:get','cohortdefinition:18:version:get')
+                )
+                select 2222 as role_id, permission_id
+                from perm_ids
+                ;
+                -- IF NO ERRORS
+                commit; 
+```
