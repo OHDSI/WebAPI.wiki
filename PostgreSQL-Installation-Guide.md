@@ -94,8 +94,7 @@ Comment: Admin user account for OHDSI applications
 Password: admin1 **{note: do not use this for your production environment!}**
 
 #### Tab: Role Privileges ####
-Check: Inherits rights from parent roles
-Check: Can Login
+Check: Inherits rights from parent roles, Can Login
 
 #### Tab: Role membership ####
 Add the `ohdsi_admin` group to the "Member of" list for this login. After these values are set, the generated SQL to create this role is produced:
@@ -124,8 +123,7 @@ Password: app1 **{note: do not use this for your production environment!}**
 
 #### Tab: Role Privileges ####
 
-Check: Inherits rights from parent roles
-Check: Can Login
+Check: Inherits rights from parent roles, Can Login
 
 #### Tab: Role membership ####
 Add ohdsi_app group to the "Member of" list for this login. After these values are set, the generated SQL to create this role is produced:
