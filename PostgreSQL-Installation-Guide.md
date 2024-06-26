@@ -95,9 +95,10 @@ Password: admin1 **{note: do not use this for your production environment!}**
 
 #### Tab: Role Privileges ####
 Check: Inherits rights from parent roles
+Check: Can Login
 
 #### Tab: Role membership ####
-Add the `ohdsi_admin` group to the list of members for this login. After these values are set, the generated SQL to create this role is produced:
+Add the `ohdsi_admin` group to the "Member of" list for this login. After these values are set, the generated SQL to create this role is produced:
 
 ```sql
 CREATE ROLE ohdsi_admin_user LOGIN ENCRYPTED PASSWORD 'md58d34c863380040dd6e1795bd088ff4a9'
@@ -124,9 +125,10 @@ Password: app1 **{note: do not use this for your production environment!}**
 #### Tab: Role Privileges ####
 
 Check: Inherits rights from parent roles
+Check: Can Login
 
 #### Tab: Role membership ####
-Add ohdsi_app group to the list of members for this login. After these values are set, the generated SQL to create this role is produced:
+Add ohdsi_app group to the "Member of" list for this login. After these values are set, the generated SQL to create this role is produced:
 
 ```sql
 CREATE ROLE ohdsi_app_user LOGIN ENCRYPTED PASSWORD 'md55cc9d81d14edce93a4630b7c885c6410'
