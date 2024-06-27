@@ -79,7 +79,7 @@ The following settings are used to control Active Directory settings:
 - **security.ad.principalSuffix**: The user principal name suffix
 - **security.ad.system.username**: The username for accessing AD
 - **security.ad.system.password**: The password for `username` above.
-- **security.ad.searchFilter**: Use to configure a search filter. If you have more than 5000 groups in your searchBase, use this parameter to specify the groups you wish to limit the search to (e.g. using OR notation like (|(CN=atlas-admin, …)(CN=atlas-user, …)) )
+- **security.ad.searchFilter**: Use to configure a search filter. If you have more than 5000 groups in your searchBase, use this parameter to specify the groups you wish to limit the search to (e.g. using OR notation like (|(CN=atlas-admin, â€¦)(CN=atlas-user, â€¦)) )
 - **security.ad.ignore.partial.result.exception**: true/false
 - **security.ad.result.count.limit**: Limit the number of AD results to 0 means no limit
 - **security.ad.default.import.group**: The group to use for importing users from AD into WebAPI's configuration database.
@@ -107,8 +107,8 @@ The following settings are used to control OpenID settings:
 ```
 
 - **security.oid.clientId**: The OpenID client ID
-- **security.oid.apiSecret**: The API secret key provided by the OpenID provider
-- **security.oid.url**: The OpenID URL to use for authentication
+- **security.oid.apiSecret**: The client secret provided by the OpenID provider
+- **security.oid.url**: The OpenID URL to use for authentication. This should be the full path to the OIDC metadata, i.e. including `.well-known/openid-configuration`
 - **security.oid.redirectUrl**: The callback URL to use for redirecting users to the application
 
 ### Central Authentication Security (CAS)
