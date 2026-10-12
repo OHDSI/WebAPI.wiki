@@ -687,6 +687,12 @@ In addition to running WebAPI directly from Visual Studio Code, WebAPI can be pa
 
 The WAR does not contain environment-specific WebAPI configuration. The external configuration is supplied to WebAPI at runtime.
 
+## Deploying From the Release
+
+Starting in WebAPI 3.0, each release will have the pre-build WAR file ready to download.  Just download the WAR, deploy to your Tomcat instance (including your external configuration file) and launch Atlas 3.0 (or test with /WebAPI/info endpoint).
+
+Or, you can build the WAR yourself:
+
 ## Build the WebAPI WAR
 
 From the root of the WebAPI repository, build WebAPI using Maven:
