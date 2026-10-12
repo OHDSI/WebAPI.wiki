@@ -689,17 +689,35 @@ The WAR does not contain environment-specific WebAPI configuration. The external
 
 ## Deploying From the Release
 
-Starting in WebAPI 3.0, each release will have the pre-build WAR file ready to download.  Just download the WAR, deploy to your Tomcat instance (including your external configuration file) and launch Atlas 3.0 (or test with /WebAPI/info endpoint).
+Starting in WebAPI 3.0, each release will have the pre-build WAR file ready to download.  Just download the WAR, deploy to your Tomcat instance (including your external configuration file) and launch Atlas 3.0 (or test with /WebAPI/info endpoint).  However, this pre-compiled WAR only comes with Postgres JDBC drivers and no SOLR support.
 
-Or, you can build the WAR yourself:
+If you need the additional dependencies, you can build the WAR yourself:
 
 ## Build the WebAPI WAR
 
 From the root of the WebAPI repository, build WebAPI using Maven:
 
 ```powershell
-mvn clean package -DskipUnitTests -DskipITtests
+mvn clean package -DskipUnitTests -DskipITtests -P{comma list of profiles}
 ```
+
+The following table lists the optional profiles you can enable in the -P command line option:
+
+| Profile | Description |
+|---|---|
+| `webapi-oracle` | Oracle JDBC driver |
+| `webapi-mssql` | Microsoft SQL Server (placeholder profile; driver included by default) |
+| `webapi-netezza` | IBM Netezza JDBC driver |
+| `webapi-impala` | Cloudera Impala JDBC driver |
+| `webapi-spark` | Apache Spark JDBC driver |
+| `webapi-databricks` | Databricks JDBC driver |
+| `webapi-bigquery` | Google BigQuery JDBC driver |
+| `webapi-hive` | Apache Hive JDBC driver |
+| `webapi-redshift` | Additional AWS Redshift dependencies |
+| `webapi-snowflake` | Snowflake JDBC driver |
+| `webapi-iris` | InterSystems IRIS JDBC driver |
+| `webapi-gis` | ATLAS GIS functionality |
+| `webapi-solr` | Apache Solr full-text search |
 
 The build creates:
 
