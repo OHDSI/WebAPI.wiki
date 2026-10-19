@@ -1,6 +1,6 @@
 # Apache Solr Setup Guide for OHDSI WebAPI
 
-The following guide is used to setup and configure [Apache Solr](https://solr.apache.org/) for use with the OHDSI WebAPI. Apache Solr is used to improve performance for the vocaublary search capabilities of WebAPI/Atlas. 
+The following guide is used to setup and configure [Apache Solr](https://solr.apache.org/) for use with the OHDSI WebAPI. Apache Solr is used to improve performance for the vocabulary search capabilities of WebAPI/Atlas. 
 
 ## Install the Solr Windows Service
 
