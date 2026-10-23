@@ -12,7 +12,7 @@ The WebAPI database created in the [WebAPI Installation Guide](https://github.co
 
 ### Schemas
 
-The OMOP CDM contains a set of tables that are used to hold patient level data which we will refer to as the `CDM schema`. In addition, the CDM will contain tables that hold the OMOP vocabulary which we will refer to as the `Vocabulary schema`. It is most likely that the `CDM schema` and `Vocabulary schema` refer to to the same schema in the CDM database.
+The OMOP CDM contains a set of tables that are used to hold patient level data which we will refer to as the `CDM schema`. In addition, the CDM will contain tables that hold the OMOP vocabulary which we will refer to as the `Vocabulary schema`. It is most likely that the `CDM schema` and `Vocabulary schema` refer to the same schema in the CDM database.
 
 If you have utilized [Achilles](https://github.com/OHDSI/Achilles) to characterize your OMOP CDM, you will have created a `Results schema` to hold the results of the characterization resulting in a number of tables prefixed with `Achilles` in it. WebAPI utilizes the same `Results schema` to perform transactional operations against the CDM so that tables that require write permission can be properly partitioned away from the read-only patient data. Additionally, WebAPI also utilizes a schema for temporary storage of information when performing certain analyses. To support this work, a `temp schema` is established that enables the WebAPI to create/drop temporary tables.
 
